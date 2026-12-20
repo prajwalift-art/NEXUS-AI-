@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>NEXUS AI — Agent Workspace</title>
+<style>
+:root{--bg:#0d0e10;--panel:#151619;--panel2:#1b1c20;--line:#2b2c30;--gold:#d8b66a;--gold2:#f0d797;--text:#f4f1e9;--muted:#9b9a96;--green:#73c69a;--blue:#8db8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#292315 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:24px 16px;background:#111214;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.mark{width:36px;height:36px;border:1px solid var(--gold);border-radius:11px;display:grid;place-items:center;color:var(--gold);font-weight:800;letter-spacing:-2px}.brand b{letter-spacing:3px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}.navlabel{font-size:10px;color:#77766f;letter-spacing:1.8px;padding:0 10px;margin-bottom:8px}.nav button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:1px solid transparent;color:#c7c5be;padding:12px 11px;border-radius:10px;cursor:pointer;margin:3px 0}.nav button:hover,.nav button.active{background:#22201b;border-color:#51452c;color:var(--gold2)}.ico{width:19px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--muted);font-size:11px;line-height:1.6}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}.main{padding:26px clamp(16px,4vw,52px) 40px;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#17181a;color:#c9c7c0;border-radius:99px;padding:8px 12px;font-size:11px}.avatar{width:34px;height:34px;border-radius:50%;border:1px solid #79643a;color:var(--gold);display:grid;place-items:center;font-size:12px}.hero{margin-bottom:28px}.hero h1{font-size:clamp(30px,5vw,53px);line-height:1.06;letter-spacing:-2px;margin:12px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);font-size:14px;line-height:1.7;max-width:620px;margin:0}.workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:16px}.card{background:linear-gradient(145deg,#191a1d,#131416);border:1px solid var(--line);border-radius:17px;padding:20px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.cardhead h2{font-size:14px;margin:0;font-weight:650}.tiny{font-size:10px;color:var(--muted)}.composer{min-height:145px;width:100%;resize:vertical;background:#101113;border:1px solid #343438;border-radius:12px;color:var(--text);padding:16px;outline:none;line-height:1.6;font-size:14px}.composer:focus{border-color:#927944;box-shadow:0 0 0 3px #d8b66a12}.examples{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 17px}.chip{border:1px solid #353438;background:#1b1c1f;color:#bdbbb4;border-radius:99px;padding:7px 10px;font-size:10px;cursor:pointer}.chip:hover{border-color:#927944;color:var(--gold2)}.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}.hint{font-size:10px;color:#85847e}.primary{border:0;border-radius:10px;padding:11px 17px;background:linear-gradient(135deg,#e5c77f,#b28e49);color:#17130b;font-weight:750;cursor:pointer;box-shadow:0 5px 18px #d8b66a20}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.sectiontitle{font-size:12px;color:#e7e2d7;margin:24px 0 12px}.toolgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tool{background:#111214;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px}.toolicon{width:32px;height:32px;border-radius:9px;background:#252219;color:var(--gold);display:grid;place-items:center;font-size:15px}.tool b{display:block;font-size:11px}.tool small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.tag{margin-left:auto;font-size:8px;color:var(--gold);border:1px solid #5b4c2d;padding:4px 6px;border-radius:99px;white-space:nowrap}.tag.demo{color:#aaa;border-color:#414146}.rightcol{display:flex;flex-direction:column;gap:16px}.planbox{border:1px dashed #4b402b;border-radius:12px;padding:14px;color:var(--muted);font-size:11px;line-height:1.65}.planstep{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #292a2d}.planstep:last-child{border:0}.num{width:22px;height:22px;border-radius:7px;background:#292419;color:var(--gold);display:grid;place-items:center;font-size:10px;flex-shrink:0}.planstep b{display:block;color:#e5e1d8;font-size:11px}.planstep small{color:var(--muted);font-size:9px}.historyitem{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #28292c;font-size:11px;gap:10px}.historyitem:last-child{border:0}.historyitem span{color:var(--muted);font-size:9px}.output{margin-top:16px;display:none}.output.show{display:block}.resultline{padding:12px;border-radius:10px;background:#111214;border:1px solid #303034;color:#c9c7c0;font-size:11px;line-height:1.7;margin-top:9px}.notice{color:#c9b783;font-size:10px;margin-top:12px;line-height:1.6}.page{display:none}.page.active{display:block}.pageintro{margin:14px 0 22px}.pageintro h2{font-size:25px;margin:8px 0}.pageintro p{color:var(--muted);font-size:13px;line-height:1.6}.integration{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#141517;margin:9px 0}.integration strong{font-size:12px}.integration p{font-size:10px;color:var(--muted);margin:5px 0 0}.mutebtn{background:#202124;color:#d9d6ce;border:1px solid #3a3b3f;border-radius:8px;padding:8px 11px;font-size:10px}.settingrow{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:12px}.settingrow span{color:var(--muted);font-size:10px;display:block;margin-top:5px}.mobilemenu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;left:-270px;top:0;bottom:0;width:250px;transition:left .25s;box-shadow:20px 0 50px #0008}.sidebar.open{left:0}.mobilemenu{display:block}.main{padding:19px 15px 32px}.top{margin-bottom:28px}.workspace{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr}.hero h1{letter-spacing:-1.5px}}
+@media(max-width:520px){.rightcol{display:flex}.card{padding:15px}.topright .pill{display:none}.actions{align-items:flex-start;flex-direction:column}.primary{width:100%}.toolgrid{grid-template-columns:1fr 1fr}.tag{font-size:7px}.brand{padding-top:5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="mark">N.</div><div><b>NEXUS AI</b><small>AGENT WORKSPACE</small></div></div>
+  <div class="nav"><div class="navlabel">WORKSPACE</div>
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span>Overview</button>
+    <button data-page="integrations"><span class="ico">⌘</span>Integrations</button>
+    <button data-page="history"><span class="ico">◷</span>Task history</button>
+    <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+  </div>
+  <div class="sidebottom"><span class="statusdot"></span>Agent interface ready<br>Demo routing is active.<br><span style="color:#777">Real integrations require backend setup.</span></div>
+</aside>
+<main class="main">
+<header class="top"><button class="mobilemenu" id="menuBtn">☰</button><div class="eyebrow">PERSONAL AI OPERATIONS</div><div class="topright"><div class="pill">● DEMO WORKSPACE</div><div class="avatar">P</div></div></header>
+<section class="page active" id="dashboard">
+  <div class="hero"><div class="eyebrow">YOUR WORK. ONE AGENT.</div><h1>Make it happen<br>with <span>NEXUS.</span></h1><p>Give your agent a task. It will understand the goal, map out the steps, and show which tools are needed to get the job done.</p></div>
+  <div class="workspace">
+    <div>
+      <div class="card">
+        <div class="cardhead"><h2>✦ New task</h2><span class="tiny">NATURAL LANGUAGE INPUT</span></div>
+        <textarea class="composer" id="taskInput" placeholder="Tell NEXUS what you want done...&#10;&#10;Example: Research 5 competitors, compare their pricing and create a summary report."></textarea>
+        <div class="examples"><button class="chip" data-example="Research the latest trends in electric vehicles and prepare a sourced summary.">Web research</button><button class="chip" data-example="Analyse this monthly sales data and suggest useful charts.">Analyse data</button><button class="chip" data-example="Plan and design a clean interactive business dashboard.">Build dashboard</button></div>
+        <div class="actions"><span class="hint">The agent will explain its proposed steps first.</span><button class="primary" id="runBtn">Analyse task ↗</button></div>
+        <div class="output" id="output"><div class="sectiontitle">YOUR EXECUTION PLAN</div><div class="resultline" id="resultText"></div><div class="notice">Demo preview only. No external plugin has been executed and no live data has been retrieved.</div></div>
+      </div>
+      <div class="sectiontitle">AVAILABLE TOOL CATEGORIES</div>
+      <div class="toolgrid">
+        <div class="tool"><div class="toolicon">▥</div><div><b>Data analysis</b><small>Tables, metrics & charts</small></div><span class="tag">SETUP</span></div>
+        <div class="tool"><div class="toolicon">◎</div><div><b>Web research</b><small>Search & page extraction</small></div><span class="tag">SETUP</span></div>
+        <div class="tool"><div class="toolicon">◉</div><div><b>Browser agent</b><small>Guided web workflows</small></div><span class="tag">SETUP</span></div>
+        <div class="tool"><div class="toolicon">◇</div><div><b>App builder</b><small>UI & prototypes</small></div><span class="tag">SETUP</span></div>
+      </div>
+    </div>
+    <div class="rightcol">
+      <div class="card"><div class="cardhead"><h2>Agent workflow</h2><span class="tiny">HOW IT WORKS</span></div>
+        <div class="planstep"><div class="num">01</div><div><b>Understand</b><small>Identify your goal and requirements</small></div></div>
+        <div class="planstep"><div class="num">02</div><div><b>Choose tools</b><small>Match task to available integrations</small></div></div>
+        <div class="planstep"><div class="num">03</div><div><b>Execute</b><small>Run approved connected tools</small></div></div>
+        <div class="planstep"><div class="num">04</div><div><b>Deliver</b><small>Return a clear final result</small></div></div>
+      </div>
+      <div class="card"><div class="cardhead"><h2>Recent activity</h2><span class="tiny">LOCAL DEMO</span></div><div id="recent"><div class="historyitem">Welcome to NEXUS <span>Just now</span></div><div class="historyitem">Workspace created <span>Today</span></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="page" id="integrations"><div class="pageintro"><div class="eyebrow">CONNECT YOUR TOOLKIT</div><h2>Integrations</h2><p>See which services can power your agent. These are setup placeholders until their APIs or connectors are configured in a secure backend.</p></div>
+<div class="integration"><div><strong>Data</strong><p>Analyse datasets, metrics and business trends.</p></div><span class="tag">NEEDS BACKEND</span></div>
+<div class="integration"><div><strong>Firecrawl</strong><p>Search websites and extract useful page content.</p></div><span class="tag">NEEDS BACKEND</span></div>
+<div class="integration"><div><strong>TinyFish</strong><p>Browser-based research and guided workflows.</p></div><span class="tag">NEEDS BACKEND</span></div>
+<div class="integration"><div><strong>MagicPath</strong><p>Design interactive interfaces and prototypes.</p></div><span class="tag">NEEDS BACKEND</span></div>
+<div class="integration"><div><strong>Custom API</strong><p>Add another service using a secure server-side integration.</p></div><span class="tag demo">PLANNED</span></div>
+<div class="notice">Never paste private API keys into this public front-end page. Real credentials must be stored server-side.</div>
+</section>
+<section class="page" id="history"><div class="pageintro"><div class="eyebrow">YOUR WORK LOG</div><h2>Task history</h2><p>Tasks analysed in this browser session appear here. This demo does not sync history across devices.</p></div><div class="card" id="historyList"><div class="tiny">No tasks yet. Start by analysing a task from Overview.</div></div></section>
+<section class="page" id="settings"><div class="pageintro"><div class="eyebrow">PREFERENCES</div><h2>Settings</h2><p>Basic workspace information for this prototype.</p></div><div class="card"><div class="settingrow"><div>Workspace name<span>Your personal agent workspace</span></div><b>NEXUS AI</b></div><div class="settingrow"><div>Execution mode<span>Preview task routing only</span></div><b>Demo</b></div><div class="settingrow"><div>Data storage<span>History stays in current browser session</span></div><b>Local only</b></div><div class="settingrow"><div>External actions<span>Require real integrations and approval flow</span></div><b>Disabled</b></div></div></section>
+</main>
+</div>
+<script>
+const navButtons=document.querySelectorAll('[data-page]');
+navButtons.forEach(btn=>btn.addEventListener('click',()=>{navButtons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(btn.dataset.page).classList.add('active');document.getElementById('sidebar').classList.remove('open')}));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('taskInput').value=b.dataset.example}));
+const history=[];
+function routeTask(task){
+ const t=task.toLowerCase();let type='General task',tools=['Task planner'],steps=['Clarify the goal and expected output','Break the task into manageable steps','Prepare the result and check completeness'];
+ if(/data|csv|excel|spreadsheet|sales|metric|chart|graph|dashboard|kpi/.test(t)){type='Data analysis';tools=['Data analysis','Report generation'];steps=['Inspect the dataset and identify its structure','Calculate relevant metrics and comparisons','Create suitable charts and explain the findings'];}
+ else if(/research|search|website|competitor|latest|trend|source|article|web/.test(t)){type='Web research';tools=['Firecrawl','Research synthesis'];steps=['Find relevant and credible web sources','Extract and organise useful information','Summarise findings with source references'];}
+ else if(/browser|book|form|portal|workflow|website task|submit/.test(t)){type='Browser workflow';tools=['TinyFish','Task planner'];steps=['Map the website workflow and required inputs','Review the steps and any approval requirements','Run the workflow through an authorised connection'];}
+ else if(/build|design|app|interface|ui|prototype|interactive/.test(t)){type='App / UI building';tools=['MagicPath','App planning'];steps=['Define screens and user interactions','Create the interface structure and visual system','Review the prototype and refine usability'];}
+ return {type,tools,steps};
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('runBtn').addEventListener('click',()=>{const input=document.getElementById('taskInput'),task=input.value.trim();if(!task){input.focus();input.placeholder='Please describe the task first...';return;}const r=routeTask(task);document.getElementById('resultText').innerHTML='<b style="color:#e9d49e">Detected task:</b> '+esc(r.type)+'<br><b style="color:#e9d49e">Suggested tools:</b> '+r.tools.map(esc).join(' · ')+'<br><br>'+r.steps.map((s,i)=>(i+1)+'. '+esc(s)).join('<br>');document.getElementById('output').classList.add('show');const item={task,type:r.type,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};history.unshift(item);document.getElementById('recent').innerHTML=history.slice(0,3).map(x=>'<div class="historyitem">'+esc(x.type)+' <span>'+x.time+'</span></div>').join('');document.getElementById('historyList').innerHTML=history.map(x=>'<div class="historyitem"><div>'+esc(x.task)+'<br><span>'+esc(x.type)+'</span></div><span>'+x.time+'</span></div>').join('');});
+</script>
+</body>
+</html>
